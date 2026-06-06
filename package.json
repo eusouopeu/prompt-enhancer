@@ -1,0 +1,48 @@
+{
+  "name": "prompt-enhancer",
+  "title": "Prompt Enhancer",
+  "description": "Aprimora prompts e sugere a melhor IA para a tarefa.",
+  "icon": "command-icon.png",
+  "author": "pedro_de_sa",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "aprimorar-prompts",
+      "title": "Aprimorar Prompt",
+      "description": "Escreva um prompt e receba uma versão otimizada com sugestões de uso.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "anthropicApiKey",
+      "type": "password",
+      "required": true,
+      "title": "Anthropic API Key",
+      "description": "Sua chave de API do Claude (sk-ant-...)"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.79.0",
+    "@raycast/utils": "^1.16.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.8",
+    "@types/node": "20.8.10",
+    "@types/react": "^19.2.17",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
