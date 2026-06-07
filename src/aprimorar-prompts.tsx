@@ -1,4 +1,4 @@
-import { Form, ActionPanel, Action, showToast, Toast, useNavigation, Detail, getPreferenceValues, open, showHUD } from "@raycast/api";
+import { Form, ActionPanel, Action, showToast, Toast, useNavigation, Detail, getPreferenceValues, showHUD, Color } from "@raycast/api";
 import { useState } from "react";
 import { exec } from "child_process";
 
@@ -48,14 +48,11 @@ function EnhancedPromptDetail({
 
   const markdown = `
 ## ✨ Prompt Aprimorado
+
 ${enhancedPrompt}
 
 ---
 
-## 🤖 Recomendação de IA
-${recommendation}
-
----
 *Prompt Original:*
 > ${originalPrompt}
 `;
@@ -64,6 +61,15 @@ ${recommendation}
     <Detail
       markdown={markdown}
       navigationTitle="Prompt Aprimorado"
+      metadata={
+        <Detail.Metadata>
+          <Detail.Metadata.TagList title="🤖 Usar com">
+            <Detail.Metadata.TagList.Item text={recommendation} color={Color.Yellow} />
+          </Detail.Metadata.TagList>
+          <Detail.Metadata.Separator />
+          <Detail.Metadata.Label title="⌘O" text={detectedApp ? detectedApp.label : "App não detectado"} />
+        </Detail.Metadata>
+      }
       actions={
         <ActionPanel>
           <Action.CopyToClipboard
