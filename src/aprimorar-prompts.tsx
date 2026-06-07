@@ -1,4 +1,4 @@
-import { Form, ActionPanel, Action, showToast, Toast, useNavigation, Detail, getPreferenceValues, showHUD, Color } from "@raycast/api";
+import { Form, ActionPanel, Action, showToast, Toast, useNavigation, Detail, getPreferenceValues, showHUD, Clipboard } from "@raycast/api";
 import { useState } from "react";
 import { exec } from "child_process";
 
@@ -47,6 +47,11 @@ function EnhancedPromptDetail({
   const detectedApp = detectApp(recommendation);
 
   const markdown = `
+## 🤖 Usar com
+> 🟡 **${recommendation}**
+
+---
+
 ## ✨ Prompt Aprimorado
 
 ${enhancedPrompt}
@@ -61,30 +66,25 @@ ${enhancedPrompt}
     <Detail
       markdown={markdown}
       navigationTitle="Prompt Aprimorado"
-      metadata={
-        <Detail.Metadata>
-          <Detail.Metadata.TagList title="🤖 Usar com">
-            <Detail.Metadata.TagList.Item text={recommendation} color={Color.Yellow} />
-          </Detail.Metadata.TagList>
-          <Detail.Metadata.Separator />
-          <Detail.Metadata.Label title="⌘O" text={detectedApp ? detectedApp.label : "App não detectado"} />
-        </Detail.Metadata>
-      }
       actions={
         <ActionPanel>
+          {detectedApp ? (
+            <Action
+              title={`Copiar e ${detectedApp.label}`}
+              icon={{ fileIcon: `/Applications/${detectedApp.appName}.app` }}
+              shortcut={{ modifiers: ["cmd"], key: "return" }}
+              onAction={async () => {
+                await Clipboard.copy(enhancedPrompt);
+                await showHUD("Prompt copiado! Abrindo app...");
+                openApp(detectedApp.appName);
+              }}
+            />
+          ) : null}
           <Action.CopyToClipboard
             title="Copiar Prompt Aprimorado"
             content={enhancedPrompt}
             shortcut={{ modifiers: [], key: "return" }}
           />
-          {detectedApp && (
-            <Action
-              title={detectedApp.label}
-              icon={{ fileIcon: `/Applications/${detectedApp.appName}.app` }}
-              shortcut={{ modifiers: ["cmd"], key: "o" }}
-              onAction={() => openApp(detectedApp.appName)}
-            />
-          )}
           <Action.CopyToClipboard
             title="Copiar Recomendação"
             content={recommendation}
