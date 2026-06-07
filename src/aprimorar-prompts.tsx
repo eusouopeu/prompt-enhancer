@@ -68,6 +68,10 @@ ${enhancedPrompt}
       navigationTitle="Prompt Aprimorado"
       actions={
         <ActionPanel>
+          <Action.CopyToClipboard
+            title="Copiar Prompt Aprimorado"
+            content={enhancedPrompt}
+          />
           {detectedApp ? (
             <Action
               title={`Copiar e ${detectedApp.label}`}
@@ -80,11 +84,6 @@ ${enhancedPrompt}
               }}
             />
           ) : null}
-          <Action.CopyToClipboard
-            title="Copiar Prompt Aprimorado"
-            content={enhancedPrompt}
-            shortcut={{ modifiers: [], key: "return" }}
-          />
           <Action.CopyToClipboard
             title="Copiar Recomendação"
             content={recommendation}
